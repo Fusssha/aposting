@@ -1,0 +1,22 @@
+[Unit]
+Description=APosting — Telegram bot + Mini App
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Пользователь, от которого работает сервис. В базе лежат сессии аккаунтов —
+# лучше отдельный непривилегированный пользователь, а не root.
+User=aposting
+Group=aposting
+WorkingDirectory=/opt/aposting
+ExecStart=/opt/aposting/.venv/bin/python main.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# Немного изоляции (не обязательно, но полезно):
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
